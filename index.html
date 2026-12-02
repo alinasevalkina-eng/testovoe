@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тестовое задание · Алина Севалкина</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: светлая кремовая страница в стиле школы Арины - высокий контрастный серифный заголовок с винным курсивом, тёмно-винные кнопки со звездой, карточки с тонкой рамкой */
+:root{
+  --bg:#F4F1EC;
+  --card:#FBF9F6;
+  --chip:#EAE4DC;
+  --ink:#1D1917;
+  --muted:#6C625C;
+  --line:#E2DBD2;
+  --wine:#5E0F12;
+  --wine-2:#7A1A1E;
+  --on-wine:#FFF7F4;
+  --display:"Playfair Display","Times New Roman",Georgia,serif;
+  --body:"Manrope","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 80px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+em.w{font-style:italic;color:var(--wine)}
+a{color:var(--wine)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+
+/* nav */
+.top{display:flex;flex-wrap:wrap;gap:6px 22px;padding-bottom:18px;border-bottom:1px solid var(--line);font-size:14.5px}
+.top a{color:var(--muted);text-decoration:none}
+.top a:hover{color:var(--wine)}
+
+/* hero */
+.hero{padding-block:56px 48px;display:flex;flex-direction:column;gap:22px}
+.hero h1{font-size:clamp(46px,9vw,96px);line-height:.98}
+.hero h1 em{font-style:italic;color:var(--wine)}
+.hero .sub{font-size:18px;color:var(--muted);max-width:60ch}
+.hero .sub b{color:var(--ink);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.pill{background:var(--chip);border-radius:3px;padding:8px 16px;font-size:14px}
+.pill.w{background:var(--wine);color:var(--on-wine)}
+
+/* sections */
+.task{padding-block:56px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:26px}
+.eyebrow{display:inline-block;align-self:flex-start;background:var(--ink);color:var(--on-wine);font-size:13px;letter-spacing:.06em;padding:7px 14px;border-radius:3px}
+.task h2{font-size:clamp(32px,5.4vw,52px);line-height:1.05}
+.task h2 em{font-style:italic;color:var(--wine)}
+.q{background:var(--wine);border-radius:4px;padding:20px 24px;font-family:var(--display);font-size:clamp(19px,2.6vw,23px);line-height:1.35;color:var(--on-wine);box-shadow:0 10px 24px -14px rgba(94,15,18,.55)}
+.q b{display:block;font-family:var(--body);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-wine);opacity:.75;font-weight:600;margin-bottom:6px}
+.block{display:flex;flex-direction:column;gap:16px}
+.block h3{font-size:26px;line-height:1.2}
+.block h3 em{font-style:italic;color:var(--wine)}
+.txt{max-width:72ch;display:flex;flex-direction:column;gap:12px}
+.note{border-left:2px solid var(--wine);padding:4px 0 4px 16px;color:var(--muted);max-width:72ch}
+
+/* link cards */
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;justify-content:space-between;min-width:0}
+.lc p{font-size:15px}
+.lc .tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--wine);color:var(--on-wine);text-decoration:none;font-size:14px;padding:10px 16px;border-radius:3px;transition:background .15s}
+.btn:hover{background:var(--wine-2)}
+.btn.ghost{background:transparent;color:var(--wine);border:1px solid var(--wine)}
+.btn.ghost:hover{background:var(--wine);color:var(--on-wine)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+
+/* numbered items */
+.items{display:flex;flex-direction:column}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px 18px;padding:20px 0;border-top:1px solid var(--line)}
+.num{font-family:var(--display);font-size:38px;line-height:1;color:var(--wine)}
+.it .body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.it h4{margin:0;font-size:18px;font-weight:600}
+
+/* ideas */
+.ideas{display:grid;gap:14px}
+.idea{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.idea h3{font-size:28px}
+.idea .hook{font-family:var(--display);font-style:italic;font-size:21px;color:var(--wine);line-height:1.35}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 16px;font-size:15.5px}
+.kv dt{color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
+.kv dd{margin:0}
+
+/* two col */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.panel .chip{align-self:flex-start;background:var(--chip);padding:6px 12px;border-radius:3px;font-size:13px}
+.panel .chip.w{background:var(--wine);color:var(--on-wine)}
+ul.dots{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+/* table */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--chip)}
+td:first-child{font-family:var(--display);color:var(--wine);font-size:16px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+
+.big{background:var(--wine);color:var(--on-wine);border-radius:4px;padding:28px;display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:center}
+.big .n{font-family:var(--display);font-size:clamp(40px,7vw,64px);line-height:1}
+.big p{opacity:.9}
+.big a{color:var(--on-wine)}
+
+footer{padding-top:48px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+footer h2{font-size:clamp(30px,5vw,44px)}
+footer h2 em{font-style:italic;color:var(--wine)}
+
+@media (max-width:700px){
+  .two{grid-template-columns:1fr}
+  .it{grid-template-columns:40px minmax(0,1fr)}
+  .num{font-size:30px}
+  .kv{grid-template-columns:1fr;gap:2px}
+  .kv dd{margin-bottom:8px}
+  .big{grid-template-columns:1fr}
+  .task{padding-block:44px}
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<nav class="top" aria-label="Задания">
+  <a href="#t1">Синхрон</a><a href="#t2">Тренды</a><a href="#t3">Форматы</a><a href="#t4">Анализ аккаунта</a><a href="#t5">Идеи Reels</a><a href="#t6">Сильная сторона</a>
+</nav>
+
+<header class="hero">
+  <h1>Тестовое задание<br><em>контент-продюсер ★</em></h1>
+  <p class="sub">Ответы <b>Алины Севалкиной</b> для команды Арины Алекс. Все ссылки кликабельны: открывают аккаунты и ролики в Instagram и TikTok.</p>
+  <div class="meta"><span class="pill">6 заданий</span><span class="pill">Продюсер, 6 лет в онлайн-образовании</span><span class="pill w">Победитель премии GetCourse «Продюсер года» ★</span></div>
+</header>
+
+<!-- ЗАДАНИЕ 1 -->
+<section class="task" id="t1">
+  <span class="eyebrow">Задание 1</span>
+  <h2>Синхрон</h2>
+
+  <div class="block">
+    <div class="q"><b>Вопрос</b>Пришли ссылки на: 3 авторов, чей контент тебе нравится</div>
+    <div class="txt">
+      <p>Конечно, я давно слежу за аккаунтом Арины Алекс, мне он нравится, там всё классно. Но ответить так я не могу, поэтому покажу других экспертов и блогеров.</p>
+      <p>У меня профдеформация: мне нравится контент, который работает. Когда я вижу ролик эксперта, я сразу смотрю, куда он ведёт, какое ощущение производит на меня как на потребителя, толкает ли на какую-то мысль или целевое действие. Если это блогер без своего продукта, который просто развивает медийность, я обращаю внимание на вовлечённость. Если это супер красивый вау-ролик, но он не вызывает комментариев и лайков, для меня это просто красивый ролик, и чаще всего такие ролики меньше других собирают подписки.</p>
+      <p>Бывает и обратная ситуация, и часто: ролик записан плохо, качество съёмки слабое, эксперт чуть ли не на туалете сидит, монтаж ужасный, но я вижу, что для целей монетизации этого эксперта ролик работает хорошо. Для меня главное, чтобы контент был результативным. Конечно, я сама люблю качественную съёмку, монтаж, эстетику и яркие запоминающиеся образы, но всё это должно идти в совокупности с результативностью.</p>
+    </div>
+    <div class="links">
+      <div class="lc"><span class="tag">Instagram · аккаунт</span><p>Хороший образец эффективного и красивого в плане съёмки и монтажа контента</p><a class="btn" href="https://www.instagram.com/mikhail.timochko/" target="_blank" rel="noopener">mikhail.timochko ★</a></div>
+      <div class="lc"><span class="tag">Instagram · аккаунт</span><p>Очень харизматичная подача в экспертном блоге</p><a class="btn" href="https://www.instagram.com/muza.om/" target="_blank" rel="noopener">muza.om ★</a></div>
+      <div class="lc"><span class="tag">Instagram · Reels</span><p>Нравится формат</p><a class="btn" href="https://www.instagram.com/reel/DfmGszNNLe9/" target="_blank" rel="noopener">Смотреть ролик ★</a></div>
+      <div class="lc"><span class="tag">Instagram · аккаунт</span><p>Просто нравится смотреть как за блогером</p><a class="btn" href="https://www.instagram.com/nadin_serovski/" target="_blank" rel="noopener">nadin_serovski ★</a></div>
+      <div class="lc"><span class="tag">Instagram · аккаунт</span><p>Хороший пример работающего контента, но при этом снят без «красивой картинки» в обычных локациях</p><a class="btn" href="https://www.instagram.com/maryna.kishchuk/" target="_blank" rel="noopener">maryna.kishchuk ★</a></div>
+      <div class="lc"><span class="tag">Instagram · аккаунт</span><p>Пример экспертного результативного контента без дорогих съёмок</p><a class="btn" href="https://www.instagram.com/anarbachoo/" target="_blank" rel="noopener">anarbachoo ★</a></div>
+    </div>
+    <h3>Дополнительно</h3>
+    <div class="links">
+      <div class="lc"><span class="tag">Instagram · Reels</span><p>Ролик для поднятия настроения, но показывающий интересный формат</p><a class="btn ghost" href="https://www.instagram.com/reel/DfibjJmAaQD/" target="_blank" rel="noopener">Смотреть ролик →</a></div>
+      <div class="lc"><span class="tag">Instagram · Reels</span><p>Залетающая подача</p><a class="btn ghost" href="https://www.instagram.com/reel/DfZxsKQIhIP/" target="_blank" rel="noopener">Смотреть ролик →</a></div>
+      <div class="lc"><span class="tag">Instagram · Reels</span><p>Формат в экспертном блоге</p><a class="btn ghost" href="https://www.instagram.com/reel/DfYxe6coJel/" target="_blank" rel="noopener">Смотреть ролик →</a></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="q"><b>Вопрос</b>3 Reels, которые считаешь образцовыми. Коротко объясни, чем именно они цепляют</div>
+    <div class="txt">
+      <p>Сложный вопрос, потому что всё относительно. Образцовый для меня Reels - тот, который принёс подписчиков и деньги. Но бывают ролики, которые сняты как сериал, и ты смотришь их как кино. Это тоже образцово, например:</p>
+    </div>
+    <div class="links">
+      <div class="lc"><span class="tag">Instagram · Reels</span><p>Ролик, снятый как сериал: смотришь его как кино</p><a class="btn" href="https://www.instagram.com/reel/DegzBEyAtn5/" target="_blank" rel="noopener">Смотреть ролик ★</a></div>
+      <div class="lc"><span class="tag">Instagram · Reels</span><p>Тот же уровень кинематографичной подачи</p><a class="btn" href="https://www.instagram.com/reel/DbBhfZ4C2Hl/" target="_blank" rel="noopener">Смотреть ролик ★</a></div>
+      <div class="lc"><span class="tag">Instagram · Reels</span><p>У этих же ребят даже есть мини-сериал, вау, конечно</p><a class="btn" href="https://www.instagram.com/reel/Dbz9T9iqS3G/" target="_blank" rel="noopener">Смотреть мини-сериал ★</a></div>
+      <div class="lc"><span class="tag">Instagram · Reels</span><p>Если говорить об экспертном блоге (хоть ролик и не по теме экспертности). Михаил всегда сильно заморачивается в хорошем смысле по сценарию, съёмке, монтажу. Видно, что расход на съёмку и монтаж огромный, но такие ролики нравятся</p><a class="btn" href="https://www.instagram.com/reel/DVqW2G4Dee_/" target="_blank" rel="noopener">Смотреть ролик ★</a></div>
+      <div class="lc"><span class="tag">Instagram · Reels</span><p>Ещё один образцовый ролик</p><a class="btn" href="https://www.instagram.com/reel/DfmHFqQo6TA/" target="_blank" rel="noopener">Смотреть ролик ★</a></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="q"><b>Вопрос</b>3 рилса-мема, которые для тебя очень смешные</div>
+    <div class="txt"><p>Тут покажу не столько «мемы», сколько в целом юмор в Reels.</p></div>
+    <div class="links">
+      <div class="lc"><span class="tag">Instagram · Reels</span><p>Юмор в Reels</p><a class="btn" href="https://www.instagram.com/reel/DdrEtm5sm7M/" target="_blank" rel="noopener">Смотреть ролик ★</a></div>
+      <div class="lc"><span class="tag">Instagram · Reels</span><p>Юмор в Reels</p><a class="btn" href="https://www.instagram.com/reel/DXzLa3iCR-_/" target="_blank" rel="noopener">Смотреть ролик ★</a></div>
+      <div class="lc"><span class="tag">Instagram · Reels</span><p>Юмор в Reels</p><a class="btn" href="https://www.instagram.com/reel/Dba6UY7MBVQ/" target="_blank" rel="noopener">Смотреть ролик ★</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ЗАДАНИЕ 2 -->
+<section class="task" id="t2">
+  <span class="eyebrow">Задание 2</span>
+  <h2>Тренды <em>и насмотренность</em></h2>
+  <div class="q"><b>Вопрос</b>Собери подборку референсов 5 трендов, которые Арина может заснять (не менее 2 из ТикТока)</div>
+  <p class="note">Все референсы ниже - это идеи и вектор, а не образец для копирования. В трендовых роликах часто слабая съёмка, простой монтаж и приколы, которые не подходят под уровень и стиль Арины. Ценность тренда - в механике и в том, что алгоритмы и аудитория уже его знают. Реализовать его можно по-разному: грамотно адаптировать под бренд, качественную съёмку и смыслы школы.</p>
+  <div class="txt"><p>Тренды на адаптацию беру из зарубежного пространства, потому что из TikTok они приходят к нам.</p></div>
+  <div class="items">
+    <div class="it"><span class="num">1</span><div class="body"><p>Только с качественной съёмкой, без масок этих лиц. Суть: «Джин: у тебя 4 желания», и потом версия Арины: «самые мощные её результаты». Это одновременно и тренд, и прогрев через её результаты.</p><div class="btns"><a class="btn" href="https://www.instagram.com/reel/Dd4ee-TPx6a/" target="_blank" rel="noopener">Instagram ★</a><a class="btn" href="https://www.tiktok.com/@xennoa/video/7713137363299372294" target="_blank" rel="noopener">TikTok ★</a></div></div></div>
+    <div class="it"><span class="num">2</span><div class="body"><p>Зайти через «злодей, который заставляет каждый день снимать рилсы» и вывести на нужные смыслы.</p><div class="btns"><a class="btn" href="https://www.instagram.com/reel/Dfvme1eOASy/" target="_blank" rel="noopener">Instagram ★</a></div></div></div>
+    <div class="it"><span class="num">3</span><div class="body"><p>Я бы взяла тренд с ГТА и на этом инфоповоде сделала бы ролик с ИИ, либо воссоздав или отыграв атмосферу.</p></div></div>
+    <div class="it"><span class="num">4</span><div class="body"><p>Под Новый год можно обыграть прикольную тему с адвент-календарём, с ИИ или без него, вариаций тоже много.</p></div></div>
+    <div class="it"><span class="num">5</span><div class="body"><p>В целом понятный посыл, очень подходящий по смыслам.</p><div class="btns"><a class="btn" href="https://www.instagram.com/reel/DeuR-UVAESh/" target="_blank" rel="noopener">Instagram ★</a></div></div></div>
+    <div class="it"><span class="num">6</span><div class="body"><div class="btns"><a class="btn" href="https://www.instagram.com/reel/DfNOAfKJRL7/" target="_blank" rel="noopener">Instagram ★</a></div></div></div>
+    <div class="it"><span class="num">7</span><div class="body"><div class="btns"><a class="btn" href="https://www.instagram.com/reel/DJAPcx9T_o3/" target="_blank" rel="noopener">Instagram ★</a></div></div></div>
+  </div>
+</section>
+
+<!-- ЗАДАНИЕ 3 -->
+<section class="task" id="t3">
+  <span class="eyebrow">Задание 3</span>
+  <h2>Форматы</h2>
+  <div class="q"><b>Вопрос</b>Какие форматы Reels сейчас супер работающие и в тренде? Можешь приложить рефы / примеры узнаваемых форматов других блогеров/экспертов на хайпе</div>
+  <div class="txt"><p>Почему именно эти форматы. Алгоритмы в 2026 году сильнее всего поощряют три вещи: репосты (для охвата на новую аудиторию они важнее лайков), досматриваемость (новая причина досмотреть каждые 5-7 секунд) и оригинальность (перезалив чужого контента режут).</p></div>
+  <p class="note">Референсы - это идеи и вектор, а не образец для копирования. В них часто слабая съёмка и монтаж, но механика формата работает, и её можно грамотно адаптировать под уровень и стиль Арины.</p>
+  <div class="items">
+    <div class="it"><span class="num">1</span><div class="body"><h4>Хук-текст на экране + экспертная говорящая голова</h4><p>Базовый экспертный формат. Решение смотреть или нет зритель принимает за 3 секунды. Сюда же отнесём пресловутый яппинг.</p><div class="btns"><a class="btn" href="https://www.instagram.com/reel/DfCi6f8tR9P/" target="_blank" rel="noopener">Реф ★</a></div></div></div>
+    <div class="it"><span class="num">2</span><div class="body"><h4>Мини-сериалы с продолжением</h4><p>История в нескольких частях, каждая заканчивается крючком.</p><div class="btns"><a class="btn" href="https://www.instagram.com/reel/DegzBEyAtn5/" target="_blank" rel="noopener">Реф 1 ★</a><a class="btn" href="https://www.instagram.com/reel/Dbz9T9iqS3G/" target="_blank" rel="noopener">Реф 2 ★</a></div></div></div>
+    <div class="it"><span class="num">3</span><div class="body"><h4>POV и жизненные ситуации ниши</h4><p>Узнаваемая боль, показанная с юмором. Такие ролики пересылают друзьям со словами «это ты», поэтому они набирают репосты.</p><div class="btns"><a class="btn" href="https://www.instagram.com/reel/Dfvme1eOASy/" target="_blank" rel="noopener">Реф 1 ★</a><a class="btn" href="https://www.instagram.com/reel/Df0qdalhmvM/" target="_blank" rel="noopener">Реф 2 ★</a></div></div></div>
+    <div class="it"><span class="num">4</span><div class="body"><h4>До/после и трансформации</h4><p>Резкий переход на бит. Для экспертов это «ролик до моих правок / после», «профиль до / после».</p><div class="btns"><a class="btn" href="https://www.instagram.com/p/DefFAolN8pB/" target="_blank" rel="noopener">Реф 1 ★</a><a class="btn" href="https://www.instagram.com/reel/DewiMdIvbsp/" target="_blank" rel="noopener">Реф 2 ★</a></div></div></div>
+    <div class="it"><span class="num">5</span><div class="body"><h4>Процесс с таймкодами</h4><p>Одно событие от начала до конца с временем на экране.</p><div class="btns"><a class="btn" href="https://www.instagram.com/p/DbQcmnVNJMh/" target="_blank" rel="noopener">Реф ★</a></div></div></div>
+  </div>
+  <div class="block">
+    <h3>Ещё форматы, которые тоже неплохо работают, <em>но их нужно правильно адаптировать</em></h3>
+    <div class="links">
+      <div class="lc"><span class="tag">Формат</span><p>Сплит-скрин</p><a class="btn ghost" href="https://www.instagram.com/reel/DYBCCShsfRs/" target="_blank" rel="noopener">Реф →</a></div>
+      <div class="lc"><span class="tag">Формат</span><p>Игровой формат убирает занудство экспертной темы, но делать его надо красиво</p><a class="btn ghost" href="https://www.instagram.com/reel/DQXqtRTCRPQ/" target="_blank" rel="noopener">Реф →</a></div>
+      <div class="lc"><span class="tag">Формат</span><p>Гринскрин на фоне</p><a class="btn ghost" href="https://www.instagram.com/reel/C5rJryFoZZH/" target="_blank" rel="noopener">Реф →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ЗАДАНИЕ 4 -->
+<section class="task" id="t4">
+  <span class="eyebrow">Задание 4</span>
+  <h2>Анализ <em>аккаунта</em></h2>
+  <div class="q"><b>Задание</b>Изучи аккаунт Арины и ответь на вопросы</div>
+
+  <div class="block">
+    <div class="q"><b>Вопрос</b>Какие 3 сильные стороны контента ты видишь?</div>
+    <div class="links">
+      <div class="lc"><span class="num">1</span><p>Регулярность контента</p></div>
+      <div class="lc"><span class="num">2</span><p>Разнообразие форматов</p></div>
+      <div class="lc"><span class="num">3</span><p>Чёткая экспертиза</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="q"><b>Вопрос</b>Какие 2 изменения ты внедрил(а) бы в первый месяц?</div>
+    <div class="two">
+      <div class="panel"><span class="chip w">Изменение 1</span><h3>Смысловые ступени от контента к продукту</h3><p>Сейчас человек приходит, подписывается и смотрит интересный контент, если алгоритмы продолжают его показывать. Но между ним и продуктом остаётся разрыв. На своём уровне осознанности он ещё не понимает, зачем именно ему погружаться в эту тему, и продукт пока ему безразличен. Ему не хватает ступенек, по которым он сам дойдёт до покупки.</p><p>Я бы выстроила под каждый запуск отдельный коридор смыслов: экспертные ролики и контентные воронки, которые шаг за шагом ведут от «интересно смотреть» к «это нужно мне, и учиться я хочу здесь».</p></div>
+      <div class="panel"><span class="chip w">Изменение 2</span><h3>Интерактивные платформы и проработка возражений</h3><p>Под каждый ключевой смысл я бы добавила интерактивную платформу: квиз, тест или ИИ-диагностику, внутри которой воронка на регистрацию и продукт.</p><p>Параллельно вытащила бы смыслы, которые мешают человеку купить обучение, и отработала их в контенте. Не обязательно в лоб: это можно делать даже через тренды.</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="q"><b>Вопрос</b>Каких форматов сейчас не хватает?</div>
+    <div class="txt"><p>Без глубокого анализа советовать форматы - значит гадать. Любой контент имеет цель: он ведёт мысль человека к определённому целевому действию, и формат подбирается именно под эту цель. Поэтому сначала нужно увидеть изнутри всю стратегию: какие смыслы нужно вложить аудитории, какие продукты продаются, какие запуски впереди и какие целевые действия нужны. Только после этого становится понятно, каких форматов не хватает.</p><p>Добавлять форматы просто ради разнообразия, без связи со стратегией, не приводит к результату. Я бы начала с анализа контента изнутри, а форматы подобрала под цели каждой единицы контента.</p></div>
+  </div>
+
+  <div class="block">
+    <div class="q"><b>Вопрос</b>У нас не особо зашел ролик. Почему? Что можно было бы сделать, чтобы он зашел лучше?</div>
+    <a class="btn ghost" href="https://www.instagram.com/reel/DcRDaNuoAyu/" target="_blank" rel="noopener">Смотреть ролик →</a>
+    <div class="two">
+      <div class="panel"><span class="chip">Возможные причины</span>
+        <ul class="dots">
+          <li><b>«Часть 2» в хуке.</b> Зритель, который не видел первую часть, может решить, что пропустил начало, и пролистать. А охват Reels растёт как раз за счёт новых зрителей.</li>
+          <li><b>Главный козырь стоит не в начале.</b> Тема мифов о Reels востребована, поэтому выделиться в ней помогает конкретика в первые секунды. Самый сильный аргумент ролика, «1 000 → 5 млн просмотров», появляется только на 15-й секунде.</li>
+          <li><b>Мифы знакомы опытной аудитории.</b> Тем, кто уже снимает, ответы известны, а новичкам эти вопросы пока не так близки. Из-за этого роликом меньше хочется поделиться, а репосты сейчас главный двигатель охвата.</li>
+          <li><b>Три мифа и 76 секунд.</b> Ценность распределяется по длинному ролику, и до призыва с кодовым словом в конце доходит меньше людей.</li>
+          <li><b>Образ Лары Крофт.</b> Очень эффектный визуал, который мог бы стать отдельным крючком, если связать его со смыслом ролика.</li>
+        </ul>
+      </div>
+      <div class="panel"><span class="chip w">Что можно было сделать</span>
+        <ul class="dots">
+          <li><b>Хук через доказательство, без «части 2».</b> На экране скрин «1 003 → 5 млн» и текст: «Этот ролик набрал 1 000 просмотров. Я чуть его не удалила. Через неделю - 5 млн». Интрига и результат в первые 3 секунды.</li>
+          <li><b>Более сильные мифы и короче ролик.</b></li>
+          <li><b>Обыграть образ.</b> «Расхитительница мифов о Reels»: кинематографичная подача в стиле игры, где каждый миф - отдельный «уровень». Тогда визуал работает на смысл, и ролик сильнее выделяется в ленте.</li>
+          <li><b>Встроить повод переслать.</b> Например: «Перешли подруге, которая удаляет ролики через час после публикации».</li>
+          <li><b>Связать призыв с темой ролика.</b> Вместо общей «5» - «Напиши МИФ, и я пришлю разбор, почему твой ролик не залетел». Призыв продолжает тему и ведёт в воронку. Его стоит дать раньше или повторить в описании. Можно вести на интерактивную ИИ-платформу, которая показывает причины, почему ролик не залетает.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЗАДАНИЕ 5 -->
+<section class="task" id="t5">
+  <span class="eyebrow">Задание 5</span>
+  <h2>Контент-<em>мышление</em></h2>
+  <div class="q"><b>Задание</b>Предложи 3 топовые идеи для Reels. Для каждой идеи укажи: краткое описание; цепляющий заголовок (хук); цель контента (охваты, доверие, продажи, вовлечение и т.д.)</div>
+  <div class="ideas">
+    <article class="idea">
+      <span class="eyebrow">Идея 1</span>
+      <h3>«Один текст - два ролика»</h3>
+      <p class="hook">«Один текст. Два ролика. 3 000 и 800 000 просмотров. Найди разницу»</p>
+      <dl class="kv">
+        <dt>Описание</dt><dd>Арина снимает один и тот же сценарий двумя способами. Первая версия - как снимает большинство: длинное вступление, нет хука, статичный кадр. Вторая - по её системе. Обе выкладываются, а через неделю она показывает разницу в просмотрах. Зрители в комментариях угадывают, в чём секрет.</dd>
+        <dt>Цель</dt><dd>Вовлечение и доверие. Комментарии с догадками растят охват, а ролик без слов «купи» показывает, что у метода есть система. Работает на уровень «почему стоит выбрать именно этот способ».</dd>
+      </dl>
+    </article>
+    <article class="idea">
+      <span class="eyebrow">Идея 2</span>
+      <h3>«Профессии, в которые не верят родители»</h3>
+      <p class="hook">«Мама до сих пор думает, что я просто сижу в телефоне. Сколько платят за то, во что не верят родители»</p>
+      <dl class="kv">
+        <dt>Описание</dt><dd>Динамичная подборка онлайн-профессий из мира коротких видео: Reels-продюсер, UGC-креатор, сценарист Reels, монтажёр. Для каждой - что делает человек и сколько это приносит, с реакцией «мама, это правда работа». Ролик на широкую аудиторию, которая ещё не думала о заработке на контенте.</dd>
+        <dt>Цель</dt><dd>Охваты и вход новой аудитории. Тема шире продукта, такой ролик пересылают друзьям и родителям. Работает на уровни «безразличие» и «сравнение»: продаёт саму идею заработка в онлайне и показывает варианты.</dd>
+      </dl>
+    </article>
+    <article class="idea">
+      <span class="eyebrow">Идея 3</span>
+      <h3>Мини-сериал «Девочка из посёлка»</h3>
+      <p class="hook">«В моём посёлке жило 4 000 человек. Когда я начала снимать видео, надо мной смеялся весь посёлок»</p>
+      <dl class="kv">
+        <dt>Описание</dt><dd>Кинематографичная история Арины в нескольких сериях, в стиле её визуала. Посёлок на 4 000 человек на Дальнем Востоке, первые ролики в 2018 году без просмотров и без понимания, что делать, месяцы без результата, первый залёт, Москва, Неделя моды в Париже. Каждая серия заканчивается на интересном месте.</dd>
+        <dt>Цель</dt><dd>Доверие и охваты. Сериал даёт досматриваемость и возвраты, а история ломает главное убеждение аудитории «получается только у избранных». Работает на уровни «осведомлённость» и «почему можно верить автору».</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ЗАДАНИЕ 6 -->
+<section class="task" id="t6">
+  <span class="eyebrow">Задание 6</span>
+  <h2>Сильная сторона: <em>контент, который программирует на покупку</em></h2>
+  <div class="q"><b>Задание</b>Это блог, где ты можешь показать любую свою сильную сторону. Если шаришь за лайф контент, то покажи эту сильную сторону, составь стратегию или предложи идеи по внедрению в аккаунт Арины. Главное - покажи нам свою сильную сторону.</div>
+
+  <div class="big">
+    <span class="n">100+ млн ₽</span>
+    <p>Моя сильная сторона - не просто контент, а контент, который превращает подписчиков в покупателей. Я продюсер с опытом в онлайн-образовании, и мой главный кейс - онлайн-школа обучения профессии, которую я вырастила до 100+ млн ₽ через Instagram, контентные воронки и интерактивные платформы. Ниже подход, который я применила бы в аккаунте Арины.</p>
+  </div>
+
+  <div class="block">
+    <h3>1. Работа по уровням <em>осознанности аудитории</em></h3>
+    <div class="txt"><p>Человек не покупает сразу. В голове у него есть вопросы, и пока он не получит на них ответы, он не дойдёт до продукта. Я выстраиваю коридор смыслов по семи уровням осознанности. На каждый вопрос аудитории делается своя единица контента, и так человек буквально программируется на покупку.</p></div>
+    <div class="tw" role="region" aria-label="Уровни осознанности" tabindex="0">
+      <table>
+        <thead><tr><th>Уровень</th><th>Что в голове у человека</th><th>Его вопросы</th><th>Смысл контента</th></tr></thead>
+        <tbody>
+          <tr><td>1. Безразличие</td><td>«На Reels зарабатывают единицы, блогеры врут о доходах, мне не повезло»</td><td>Как изменить ситуацию, ничего не меняя?</td><td>Продаём идею денег: заработок на коротких видео реален и доступен обычным людям</td></tr>
+          <tr><td>2. Осведомлённость</td><td>«У других залетает, а у меня нет. Что я делаю не так?»</td><td>Почему у меня эта проблема? Что я делаю не так?</td><td>Показываем, в чём причина, и с чего начать её решать</td></tr>
+          <tr><td>3. Сравнение</td><td>«Найм, подработка, фриланс или блог - что выбрать?»</td><td>Какие варианты есть? Что подходит мне?</td><td>Показываем пути заработка на контенте: свой блог, UGC, работа за кадром</td></tr>
+          <tr><td>4. Выбор</td><td>«Почему именно Reels, а не другая профессия?»</td><td>Почему этот способ? Как он работает? Почему у меня получится?</td><td>Объясняем, как работает метод и какие результаты он даёт</td></tr>
+          <tr><td>5. Покупка</td><td>«Почему Арина и почему сейчас?»</td><td>Почему верить автору? Какие результаты у учеников? Сколько вложить времени и денег?</td><td>Результаты Арины и учеников, отличие подхода, почему стоит начать именно сейчас</td></tr>
+          <tr><td>6. Повторный выбор</td><td>«Я уже учился SMM или блогингу, не получилось»</td><td>Чем этот курс отличается? Почему теперь получится?</td><td>Чем этот подход отличается и почему результат будет теперь</td></tr>
+          <tr><td>7. Новый уровень</td><td>«Я уже снимаю, но доход не растёт»</td><td>Как выйти на следующий уровень?</td><td>Истории учеников, которые пришли за масштабом, и как мы доводим до результата</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="txt"><p>Под каждый запуск я заранее расписываю такой коридор: какие вопросы закрыть, в какой последовательности и какими единицами контента. Многое можно закрывать не в лоб, а через тренды, сериалы и интерактив.</p></div>
+  </div>
+
+  <div class="two">
+    <div class="panel"><span class="chip w">Контент охвата</span><h3>Привлекает новую аудиторию</h3><p>Отдельный вид контента, который работает на рост: тренды, охватные форматы, широкие темы, за которые подписываются.</p></div>
+    <div class="panel"><span class="chip w">Контент прогрева</span><h3>Достраивает ступени к продукту</h3><p>Параллельно я бы закрывала разрыв между подпиской и покупкой: контент ведёт человека от интереса до острой потребности приобрести продукт. Марафоны и вебинары в такой системе уже не тянут человека с нуля, а помогают дойти до продажи тому, кто к ней готов.</p></div>
+  </div>
+  <div class="note">Дополнительно я бы добавила в продукты новые фишки и выстроила на них отдельную сюжетную линию контента, чтобы Арина стала одной из первых в нише, у кого это есть.</div>
+
+  <div class="block">
+    <h3>2. Интерактивные платформы <em>как вход в воронку</em></h3>
+    <div class="txt"><p>Интерактив продаёт сильнее обычного прогрева. Квиз, который я сделала для запуска обучения профессии, дал 70% заявок от прошедших и 54% покупок обучения дороже 150 тыс. ₽.</p></div>
+    <a class="btn" href="https://semalina29.github.io/quiz18potok/" target="_blank" rel="noopener">Посмотреть мой квиз ★</a>
+    <div class="links">
+      <div class="lc"><span class="tag">Платформа 1</span><p><b>ИИ-диагностика ролика:</b> человек загружает свой Reels, получает причины, почему он не залетает, и приглашение на лекцию</p></div>
+      <div class="lc"><span class="tag">Платформа 2</span><p><b>Квиз «Какой путь заработка на Reels твой»:</b> блог, UGC или работа за кадром, и дальше человек попадает в свою цепочку прогрева</p></div>
+      <div class="lc"><span class="tag">Платформа 3</span><p><b>Связка с тестом-архетипом,</b> который уже есть: после него сегментированные цепочки под каждый тип</p></div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="panel"><span class="chip w">3</span><h3>Маховик: блог, обучение и UGC-агентство</h3><p>Обучение выпускает креаторов, агентство даёт им заказы от брендов, а кейсы «наши ученики работают с брендами» становятся главным аргументом продаж. Контент должен соединять эти три направления в одну систему.</p></div>
+    <div class="panel"><span class="chip w">4</span><h3>Чёткая оцифровка контента</h3><p>Охваты и просмотры - это фундамент: они приводят подписчиков, а подписчики приносят деньги. В ссылках и ботах уже стоят метки источников, поэтому каждую единицу контента можно связать с результатом: сколько она дала просмотров, подписчиков, регистраций и продаж.</p><p>Такая оцифровка позволяет масштабировать и то, что растит аудиторию, и то, что приносит деньги, и фокусироваться на том, что даёт результат здесь и сейчас.</p></div>
+  </div>
+</section>
+
+<footer>
+  <h2>Спасибо за задание <em>★</em></h2>
+  <p class="sub" style="color:var(--muted)">Алина Севалкина · продюсер</p>
+  <div class="btns">
+    <a class="btn" href="https://t.me/alina_sevalkina" target="_blank" rel="noopener">Telegram ★</a>
+    <a class="btn ghost" href="https://alinasevalkina-eng.github.io/portfolios/" target="_blank" rel="noopener">Портфолио →</a>
+  </div>
+</footer>
+
+</div>
+
+</body>
+</html>
